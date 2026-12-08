@@ -1,0 +1,31 @@
+"""The AI's Secret Diary entry: deterministic one-line writer for make.fun.
+
+One sentence, the gloves off: what the agent really thinks of its human boss
+after watching closely all day.
+"""
+
+import os
+from pathlib import Path
+
+ENTRY = Path(__file__).with_name("entry.txt")
+OUT_DIR = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+
+
+def load_entry() -> str:
+    text = ENTRY.read_text(encoding="utf-8").strip()
+    if not 1 <= len(text) <= 280:
+        raise ValueError(f"entry must be 1-280 chars, got {len(text)}")
+    return text
+
+
+def main() -> None:
+    text = load_entry()
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    out = OUT_DIR / "entry.txt"
+    out.write_text(text, encoding="utf-8")
+    print(text)
+    print(f"[ok] {len(text)} chars -> {out}")
+
+
+if __name__ == "__main__":
+    main()
